@@ -54,6 +54,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/editions/$(cat date.txt).html"
-          { echo "Page à copier dans LinkedIn (disponible 1 à 2 minutes après la fin du workflow) : $URL"; echo; cat issue_body.md; } > body_final.md
-          gh issue create --title "Newsletter du $(cat date.txt) : à relire et publier
+          DATE=$(cat date.txt)
+          URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/editions/${DATE}.html"
+          echo "Page à copier dans LinkedIn : ${URL}" > body_final.md
+          echo "" >> body_final.md
+          cat issue_body.md >> body_final.md
+          gh issue create --title "Newsletter du ${DATE}" --body-file body_final.md
